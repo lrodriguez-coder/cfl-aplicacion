@@ -56,7 +56,10 @@
     "file_too_big": "{doc}: het bestand is {mb} MB en het maximum is {max} MB per document. Is het een gescande pdf, scan het dan met een lagere resolutie of upload een foto van het document.",
     "total_too_big": "{doc}: met dit bestand komen uw documenten op {mb} MB en het maximum per aanvraag is {max} MB. Verwijder een optioneel document of upload een lichtere versie (een foto in plaats van een gescande pdf).",
     "total_too_big_submit": "Uw documenten komen op {mb} MB en het maximum per aanvraag is {max} MB. Ga terug naar stap 2 en 3 en verwijder een optioneel document of upload een lichtere versie.",
-    "antiguedad": "Om een lening aan te vragen moet u ten minste 1 jaar bij uw huidige werkgever werken (of een lopend pensioen hebben). Volgens de datum die u opgaf, is dat jaar nog niet om.",
+    "antiguedad": "Om als vaste werknemer een lening aan te vragen moet u ten minste 1 jaar bij uw huidige werkgever werken. Volgens de datum die u opgaf, is dat jaar nog niet om.",
+    "contrato_vencido": "De einddatum van uw contract is al verstreken. Vul de datum in waarop uw huidige contract afloopt.",
+    "contrato_corto": "Uw contract loopt af op {fecha}. De lening mag niet langer lopen dan uw contract: uw maximale looptijd is {max} maanden. Ga terug naar stap 1 en kies een looptijd van {max} maanden of minder.",
+    "contrato_muy_corto": "Uw contract loopt af op {fecha}. De lening mag niet langer lopen dan uw contract, en de kortste looptijd is {min} maanden. U kunt aanvragen zodra uw contract is verlengd.",
     "menor_edad_cedula": "Volgens uw identiteitskaart bent u jonger dan {edad} jaar. U moet {edad} jaar of ouder zijn om een lening aan te vragen.",
     "verify_expired": "De verificatie van uw e-mail of mobiele nummer is verlopen. Ga terug naar stap 4 en vraag een nieuwe code aan.",
     "code": {
@@ -70,7 +73,8 @@
       "failed": "Wij konden uw aanvraag niet registreren; uw gegevens blijven bewaard. Probeer het opnieuw of bel ons op +5999 526 8480.",
       "monto_fuera": "Het bedrag valt buiten wat wij online accepteren. Kies een bedrag binnen het bereik dat in de eerste stap wordt getoond.",
       "plazo_fuera": "De looptijd valt buiten wat wij online accepteren. Kies een looptijd uit de lijst in de eerste stap.",
-      "consent": "De vakjes voor toestemming (gezondheidsinformatie voor Aska en controle bij het kredietbureau) ontbreken. Vink ze aan bij de laatste stap en verstuur opnieuw."
+      "consent": "De vakjes voor toestemming (gezondheidsinformatie voor Aska en controle bij het kredietbureau) ontbreken. Vink ze aan bij de laatste stap en verstuur opnieuw.",
+      "contrato": "De lening mag niet langer lopen dan uw contract. Controleer de einddatum van uw contract (stap 2) en de looptijd (stap 1)."
     },
     "consent_health": "Vink het vakje voor de gezondheidsinformatie voor Aska Insurance aan: zonder dat kunnen wij uw aanvraag niet registreren.",
     "consent_buro": "Vink het vakje voor de controle bij het kredietbureau aan: zonder dat kunnen wij uw aanvraag niet registreren.",
@@ -89,7 +93,7 @@
     "doc_opcionales": "Optioneel: paspoort of rijbewijs, bewijs van adres (Aqualectra, telefoonrekening, uittreksel van het Kranshi of verblijfsvergunning)",
     "req_title": "✅ Voorwaarden om aan te vragen",
     "req_age": "U bent 18 jaar of ouder.",
-    "req_employment": "U werkt ten minste 1 jaar bij uw huidige werkgever (vast of tijdelijk contract), of u ontvangt een lopend pensioen."
+    "req_employment": "Vast dienstverband: ten minste 1 jaar bij uw huidige werkgever. Tijdelijk contract: de lening mag niet langer lopen dan uw contract. Of een lopend pensioen."
   },
   "step1": {
     "title": "Identificatie",
@@ -102,7 +106,9 @@
     "frecuencia_quincenal": "Elke 2 weken (tweewekelijks)",
     "frecuencia_hint": "Hiermee bepalen we hoeveel loonstroken u moet uploaden (3 bij maandelijks, 6 bij tweewekelijks).",
     "fecha_ingreso": "Datum van indiensttreding bij uw huidige werkgever *",
-    "fecha_ingreso_hint": "De dag waarop u bij uw huidige werkgever bent begonnen. U moet er ten minste 1 jaar werken."
+    "fecha_ingreso_hint": "De dag waarop u bij uw huidige werkgever bent begonnen. Met een vast dienstverband moet u er ten minste 1 jaar werken.",
+    "fecha_fin_contrato": "Einddatum van uw contract *",
+    "fecha_fin_contrato_hint": "De datum waarop uw huidige contract afloopt. De lening mag niet langer lopen dan uw contract."
   },
   "step2": {
     "title": "Financiële documenten",

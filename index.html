@@ -153,11 +153,22 @@
       </div>
 
       <!-- Fecha de ingreso: visible y obligatoria sólo con empleador (fijo o
-           contrato). Menos de 12 meses no avanza (cláusula 3 de los Términos). -->
+           contrato). Con empleo fijo, menos de 12 meses no avanza (cláusula 3
+           de los Términos); al contrato temporal no se le pide el año (Leonard,
+           21-dic-2026): se le pide la fecha de fin, abajo. -->
       <div class="field" id="fechaIngresoField" style="display:none;">
         <label for="f_fecha_ingreso_empleo" data-i18n="step1.fecha_ingreso">Fecha di drenta na bo trabou aktual *</label>
         <input id="f_fecha_ingreso_empleo" type="date" name="fecha_ingreso_empleo">
-        <p class="field-hint" data-i18n="step1.fecha_ingreso_hint">E dia ku bo a kuminsá traha ku bo empleador aktual. Bo mester tin por lo ménos 1 aña ku nan.</p>
+        <p class="field-hint" data-i18n="step1.fecha_ingreso_hint">E dia ku bo a kuminsá traha ku bo empleador aktual. Si bo ta fijo, bo mester tin por lo ménos 1 aña ku nan.</p>
+      </div>
+
+      <!-- Fecha de fin del contrato: visible y obligatoria sólo con contrato
+           temporal. El préstamo no puede durar más que el contrato (Leonard,
+           21-dic-2026); el API hace el mismo control. -->
+      <div class="field" id="fechaFinContratoField" style="display:none;">
+        <label for="f_fecha_fin_contrato" data-i18n="step1.fecha_fin_contrato">Fecha ku bo kontrato ta kaba *</label>
+        <input id="f_fecha_fin_contrato" type="date" name="fecha_fin_contrato">
+        <p class="field-hint" data-i18n="step1.fecha_fin_contrato_hint">E fecha ku bo kontrato aktual ta kaba. E fiansa no por dura mas largu ku bo kontrato.</p>
       </div>
 
       <!-- Frecuencia salario: visible solo si tipo_empleado es fijo o contrato -->

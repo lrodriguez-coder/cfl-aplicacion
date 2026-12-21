@@ -262,6 +262,11 @@
     // The two consents of their own (DECISION 4, 21-nov-2026): the server
     // refuses without them. The form checks first; this covers an old page.
     CONSENT_REQUIRED: 'error.code.consent',
+    // A temporary contract: the loan cannot outlast it (Leonard, 21-dic-2026).
+    // The form checks first (paso 2); this covers an old page.
+    CONTRACT_END_REQUIRED: 'error.code.contrato',
+    CONTRACT_END_PAST: 'error.code.contrato',
+    LOAN_OUTLASTS_CONTRACT: 'error.code.contrato',
   };
   function intakeErrorMessage(err) {
     const code = err && err.intakeCode;
@@ -640,7 +645,58 @@
   }
   function msgAntiguedad() {
     return t('error.antiguedad', { meses: ANTIGUEDAD_MINIMA_MESES }) ||
-      'Para solicitar un préstamo necesita al menos 1 año con su empleador actual (o una pensión vigente). Revise la fecha de ingreso a su empleo.';
+      'Para solicitar un préstamo con empleo fijo necesita al menos 1 año con su empleador actual. Revise la fecha de ingreso a su empleo.';
+  }
+
+  // ===== CONTRATO TEMPORAL: el préstamo no dura más que el contrato =====
+  // Leonard, 21-dic-2026: al contrato temporal no se le pide el año con el
+  // empleador (los contratos se renuevan cada 6 o 12 meses), pero la última
+  // cuota tiene que caer en o antes del día en que termina el contrato. El API
+  // hace el mismo control (contrato-vigencia.ts); éste tiene que valer solo.
+  // `fecha` + `meses` meses de calendario; un día que el mes no tiene pasa al
+  // último día de ese mes (igual que fechaIngresoMaxima).
+  function sumarMeses(fecha, meses) {
+    const [y, m, d] = fecha.split('-').map(Number);
+    const total = y * 12 + (m - 1) + meses;
+    const yy = Math.floor(total / 12);
+    const mm = total % 12 + 1;
+    const ultimo = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+    const dd = Math.min(d, ultimo);
+    return String(yy).padStart(4, '0') + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+  }
+  // El plazo más largo, en meses enteros, cuya última cuota (hoy + plazo)
+  // todavía cae dentro del contrato. 0 si no cabe ni un mes.
+  function plazoMaximoPorContrato(fin) {
+    const hoy = hoyEnCuracao();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fin || '') || fin <= hoy) return 0;
+    let n = 0;
+    while (n < 120 && sumarMeses(hoy, n + 1) <= fin) n++;
+    return n;
+  }
+  // El plazo más corto que ofrece el formulario (las opciones del paso 1).
+  function plazoMinimoOfrecido() {
+    const sel = $('[name="plazo_meses"]');
+    const nums = sel ? Array.from(sel.options).map(o => parseInt(o.value, 10)).filter(n => n > 0) : [];
+    return nums.length ? Math.min.apply(null, nums) : 6;
+  }
+  // null si el plazo cabe en el contrato; si no, el mensaje para el cliente.
+  function errorContrato(fin, plazo) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fin || '')) return null; // vacío: lo cubre "obligatorio"
+    if (fin <= hoyEnCuracao()) {
+      return t('error.contrato_vencido') ||
+        'La fecha de fin de su contrato ya pasó. Indique la fecha en que termina su contrato actual.';
+    }
+    const max = plazoMaximoPorContrato(fin);
+    const min = plazoMinimoOfrecido();
+    if (max < min) {
+      return t('error.contrato_muy_corto', { fecha: fmtFecha(fin), min: min }) ||
+        ('Su contrato termina el ' + fmtFecha(fin) + '. El préstamo no puede durar más que su contrato, y el plazo más corto es de ' + min + ' meses.');
+    }
+    if (plazo > max) {
+      return t('error.contrato_corto', { fecha: fmtFecha(fin), max: max }) ||
+        ('Su contrato termina el ' + fmtFecha(fin) + '. El plazo máximo para usted es de ' + max + ' meses. Vuelva al paso 1 y elija un plazo más corto.');
+    }
+    return null;
   }
 
   // Leonard, 22-nov-2026 (decision 2): the spouse's phone is the spouse's own.
@@ -927,14 +983,23 @@
           'El número celular no puede ser igual a su número de cédula. Revise el campo del número celular.');
       }
     }
-    // Antigüedad: menos de 12 meses con el empleador actual no avanza.
+    // Antigüedad: con empleo fijo, menos de 12 meses con el empleador actual
+    // no avanza. Al contrato temporal no se le pide el año (Leonard,
+    // 21-dic-2026); a él se le pide que el préstamo no dure más que el contrato.
+    const tipoIngreso = ($('[name="tipo_empleado"]') || {}).value || '';
     const ingresoEl = step.querySelector('[name="fecha_ingreso_empleo"]');
     if (ingresoEl) {
       ingresoEl.max = hoyEnCuracao();
-      const tipoIngreso = ($('[name="tipo_empleado"]') || {}).value || '';
-      if (tipoIngreso && tipoIngreso !== 'pensionado' && ingresoEl.value &&
-          antiguedadInsuficiente(ingresoEl.value)) {
+      if (tipoIngreso === 'fijo' && ingresoEl.value && antiguedadInsuficiente(ingresoEl.value)) {
         fail(ingresoEl, msgAntiguedad());
+      }
+    }
+    const finContratoEl = step.querySelector('[name="fecha_fin_contrato"]');
+    if (finContratoEl) {
+      if (tipoIngreso === 'contrato' && finContratoEl.value) {
+        const plazo = parseInt(($('[name="plazo_meses"]') || {}).value, 10) || 0;
+        const msg = errorContrato(finContratoEl.value, plazo);
+        if (msg) fail(finContratoEl, msg);
       }
     }
     // Menor según la cédula: se sabe apenas vuelve el OCR (paso 2).
@@ -1369,6 +1434,20 @@
       if (ingresoEl) {
         if (conEmpleador) ingresoEl.setAttribute('required', '');
         else ingresoEl.removeAttribute('required');
+      }
+    }
+
+    // Fecha de fin del contrato: sólo con contrato temporal (el préstamo no
+    // puede durar más que el contrato). Fuera de ahí se vacía para que no
+    // viaje un dato de otro tipo de empleo.
+    const finField = $('#fechaFinContratoField');
+    if (finField) {
+      const conContrato = tipoSel.value === 'contrato';
+      finField.style.display = conContrato ? '' : 'none';
+      const finEl = finField.querySelector('[name="fecha_fin_contrato"]');
+      if (finEl) {
+        if (conContrato) finEl.setAttribute('required', '');
+        else { finEl.removeAttribute('required'); finEl.value = ''; }
       }
     }
 
@@ -3042,6 +3121,9 @@
         (get('tipo_empleado') === 'pensionado' ? '' :
           rowAlways(t('step1.fecha_ingreso') ? t('step1.fecha_ingreso').replace(/\s*\*\s*$/, '') : 'Fecha di drenta',
                     fmtFecha(get('fecha_ingreso_empleo')))) +
+        (get('tipo_empleado') !== 'contrato' ? '' :
+          rowAlways(t('step1.fecha_fin_contrato') ? t('step1.fecha_fin_contrato').replace(/\s*\*\s*$/, '') : 'Fin del contrato',
+                    fmtFecha(get('fecha_fin_contrato')))) +
         rowAlways(t('step3.profesion') || 'Profesión', get('profesion')) +
         rowAlways(
           (get('tipo_empleado') === 'pensionado'
