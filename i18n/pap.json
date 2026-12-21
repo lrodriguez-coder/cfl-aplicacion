@@ -56,7 +56,10 @@
     "file_too_big": "{doc}: e archivo ta pisa {mb} MB i e máksimo ta {max} MB pa dokumento. Si e ta un PDF skèn, skèn’é ku ménos resolushon òf manda un potret di e dokumento.",
     "total_too_big": "{doc}: ku e archivo akí bo dokumentonan lo pisa {mb} MB i e máksimo pa aplikashon ta {max} MB. Kita un dokumento opshonal òf manda un version mas liviano (un potret na lugá di un PDF skèn).",
     "total_too_big_submit": "Bo dokumentonan ta pisa {mb} MB i e máksimo pa aplikashon ta {max} MB. Bai bèk na paso 2 i 3 i kita un dokumento opshonal òf manda un version mas liviano.",
-    "antiguedad": "Pa aplika pa un fiansa bo mester tin por lo ménos 1 aña ku bo empleador aktual (òf un penshon vigente). Segun e fecha ku bo a duna, bo no tin e aña ei ainda.",
+    "antiguedad": "Pa aplika pa un fiansa ku trabou fijo bo mester tin por lo ménos 1 aña ku bo empleador aktual. Segun e fecha ku bo a duna, bo no tin e aña ei ainda.",
+    "contrato_vencido": "E fecha ku bo kontrato ta kaba a pasa kaba. Duna e fecha ku bo kontrato aktual ta kaba.",
+    "contrato_corto": "Bo kontrato ta kaba dia {fecha}. E fiansa no por dura mas largu ku bo kontrato: e plaso máksimo pa bo ta {max} luna. Bai bèk na paso 1 i skohe un plaso di {max} luna òf ménos.",
+    "contrato_muy_corto": "Bo kontrato ta kaba dia {fecha}. E fiansa no por dura mas largu ku bo kontrato, i e plaso mas kòrtiku ta {min} luna. Bo por aplika ora bo kontrato wòrdu renová.",
     "menor_edad_cedula": "Segun bo sédula, bo tin ménos ku {edad} aña. Bo mester tin {edad} aña òf mas pa aplika pa un fiansa.",
     "verify_expired": "E verifikashon di bo email òf bo selular a vense. Bai bèk na paso 4 i pidi un kódigo nobo.",
     "code": {
@@ -70,7 +73,8 @@
       "failed": "Nos no por a registrá bo aplikashon; bo datos ta keda warda. Purba atrobe òf yama nos na +5999 526 8480.",
       "monto_fuera": "E monto ta pafó di loke nos ta aseptá online. Skohe un monto den e rango ku ta aparesé den e promé paso.",
       "plazo_fuera": "E plaso ta pafó di loke nos ta aseptá online. Skohe un plaso for di e lista den e promé paso.",
-      "consent": "E kahanan di konsentimentu (informashon di salud pa Aska i chèk serka e buró di krédito) ta falta. Marka nan den e último paso i entregá atrobe."
+      "consent": "E kahanan di konsentimentu (informashon di salud pa Aska i chèk serka e buró di krédito) ta falta. Marka nan den e último paso i entregá atrobe.",
+      "contrato": "E fiansa no por dura mas largu ku bo kontrato. Kontrolá e fecha ku bo kontrato ta kaba (paso 2) i e plaso (paso 1)."
     },
     "consent_health": "Marka e kaha di e informashon di salud pa Aska Insurance: sin esei nos no por registrá bo aplikashon.",
     "consent_buro": "Marka e kaha di e chèk serka e buró di krédito: sin esei nos no por registrá bo aplikashon.",
@@ -89,7 +93,7 @@
     "doc_opcionales": "Opshonal: paspoort of rijbewijs, komprobante di adres (Aqualectra, telefòn, uittreksel di Kranshi òf pèrmit di estadia)",
     "req_title": "✅ Rekisitonan pa aplika",
     "req_age": "Bo tin 18 aña òf mas.",
-    "req_employment": "Bo ta traha por lo ménos 1 aña kaba ku bo empleador aktual (kontrato fijo òf temporal), òf bo tin un penshon vigente."
+    "req_employment": "Trabou fijo: por lo ménos 1 aña ku bo empleador aktual. Kontrato temporal: e fiansa no por dura mas largu ku bo kontrato. Òf un penshon vigente."
   },
   "step1": {
     "title": "Bo Identifikashon",
@@ -102,7 +106,9 @@
     "frecuencia_quincenal": "Kada 2 siman (kinsenal)",
     "frecuencia_hint": "Esaki ta determiná kuantu payslip bo mester karga (3 si ta mensual, 6 si ta kinsenal).",
     "fecha_ingreso": "Fecha di drenta na bo trabou aktual *",
-    "fecha_ingreso_hint": "E dia ku bo a kuminsá traha ku bo empleador aktual. Bo mester tin por lo ménos 1 aña ku nan."
+    "fecha_ingreso_hint": "E dia ku bo a kuminsá traha ku bo empleador aktual. Si bo ta fijo, bo mester tin por lo ménos 1 aña ku nan.",
+    "fecha_fin_contrato": "Fecha ku bo kontrato ta kaba *",
+    "fecha_fin_contrato_hint": "E fecha ku bo kontrato aktual ta kaba. E fiansa no por dura mas largu ku bo kontrato."
   },
   "step2": {
     "title": "Dokumentonan Finansiero",

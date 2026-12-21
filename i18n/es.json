@@ -56,7 +56,10 @@
     "file_too_big": "{doc}: el archivo pesa {mb} MB y el máximo es {max} MB por documento. Si es un PDF escaneado, escanéelo con menos resolución o suba una foto del documento.",
     "total_too_big": "{doc}: con este archivo los documentos sumarían {mb} MB y el máximo por solicitud es {max} MB. Quite algún documento opcional o suba una versión más liviana (una foto en lugar de un PDF escaneado).",
     "total_too_big_submit": "Los documentos suman {mb} MB y el máximo por solicitud es {max} MB. Vuelva a los pasos 2 y 3 y quite algún documento opcional o súbalo en una versión más liviana.",
-    "antiguedad": "Para solicitar un préstamo necesita al menos 1 año con su empleador actual (o una pensión vigente). Según la fecha que indicó, todavía no cumple ese año.",
+    "antiguedad": "Para solicitar un préstamo con empleo fijo necesita al menos 1 año con su empleador actual. Según la fecha que indicó, todavía no cumple ese año.",
+    "contrato_vencido": "La fecha de fin de su contrato ya pasó. Indique la fecha en que termina su contrato actual.",
+    "contrato_corto": "Su contrato termina el {fecha}. El préstamo no puede durar más que su contrato: el plazo máximo para usted es de {max} meses. Vuelva al paso 1 y elija un plazo de {max} meses o menos.",
+    "contrato_muy_corto": "Su contrato termina el {fecha}. El préstamo no puede durar más que su contrato, y el plazo más corto es de {min} meses. Podrá solicitarlo cuando renueve su contrato.",
     "menor_edad_cedula": "Según su cédula, usted tiene menos de {edad} años. Para solicitar un préstamo debe tener {edad} años o más.",
     "verify_expired": "La verificación de su email o de su celular venció. Vuelva al paso 4 y pida un código nuevo.",
     "code": {
@@ -70,7 +73,8 @@
       "failed": "No pudimos registrar su solicitud; sus datos siguen guardados. Intente de nuevo o llámenos al +5999 526 8480.",
       "monto_fuera": "El monto está fuera de lo que aceptamos en línea. Elija un monto dentro del rango que se muestra en el primer paso.",
       "plazo_fuera": "El plazo está fuera de lo que aceptamos en línea. Elija un plazo de la lista del primer paso.",
-      "consent": "Faltan las casillas de consentimiento (información de salud para Aska y consulta al buró de crédito). Márquelas en el último paso y vuelva a enviar."
+      "consent": "Faltan las casillas de consentimiento (información de salud para Aska y consulta al buró de crédito). Márquelas en el último paso y vuelva a enviar.",
+      "contrato": "El préstamo no puede durar más que su contrato. Revise la fecha en que termina su contrato (paso 2) y el plazo (paso 1)."
     },
     "consent_health": "Marque la casilla de la información de salud para Aska Insurance: sin ella no podemos registrar su solicitud.",
     "consent_buro": "Marque la casilla de la consulta al buró de crédito: sin ella no podemos registrar su solicitud.",
@@ -89,7 +93,7 @@
     "doc_opcionales": "Opcionales: pasaporte o licencia, comprobante de domicilio (Aqualectra, teléfono, uittreksel de Kranshi o permiso de residencia)",
     "req_title": "✅ Requisitos para solicitar",
     "req_age": "Tener 18 años o más.",
-    "req_employment": "Tener al menos 1 año con su empleador actual (contrato fijo o temporal), o una pensión vigente."
+    "req_employment": "Empleo fijo: al menos 1 año con su empleador actual. Contrato temporal: el préstamo no puede durar más que su contrato. O una pensión vigente."
   },
   "step1": {
     "title": "Identificación",
@@ -102,7 +106,9 @@
     "frecuencia_quincenal": "Cada 2 semanas (quincenal)",
     "frecuencia_hint": "Esto determina cuántos recibos debe subir (3 si es mensual, 6 si es quincenal).",
     "fecha_ingreso": "Fecha de ingreso a su empleo actual *",
-    "fecha_ingreso_hint": "El día en que empezó a trabajar con su empleador actual. Debe tener al menos 1 año con él."
+    "fecha_ingreso_hint": "El día en que empezó a trabajar con su empleador actual. Si es empleado fijo, debe tener al menos 1 año con él.",
+    "fecha_fin_contrato": "Fecha en que termina su contrato *",
+    "fecha_fin_contrato_hint": "La fecha en que termina su contrato actual. El préstamo no puede durar más que su contrato."
   },
   "step2": {
     "title": "Documentos Financieros",
