@@ -915,6 +915,11 @@
         if (lbl) lbl.classList.add('invalid');
         fail(f, t('error.doc_vencido', { doc: docLabelFor(f), date: c.vence })
           || (docLabelFor(f) + ': documento vencido'));
+      } else if (c.contractEnded) {
+        if (lbl) lbl.classList.add('invalid');
+        fail(f, t('error.contrato_terminado', { doc: docLabelFor(f), date: fmtFecha(c.contractEnd) })
+          || (docLabelFor(f) + ': su contrato de trabajo terminó el ' + fmtFecha(c.contractEnd) +
+              '. Suba su contrato renovado o una carta de trabajo reciente.'));
       } else if (c.stale) {
         if (lbl) lbl.classList.add('invalid');
         fail(f, t('error.carta_vieja', { doc: docLabelFor(f), date: c.issueDate, dias: c.ageDays })
@@ -1440,6 +1445,8 @@
     // Fecha de fin del contrato: sólo con contrato temporal (el préstamo no
     // puede durar más que el contrato). Fuera de ahí se vacía para que no
     // viaje un dato de otro tipo de empleo.
+    const cartaHint = $('#cartaContratoHint');
+    if (cartaHint) cartaHint.hidden = tipoSel.value !== 'contrato';
     const finField = $('#fechaFinContratoField');
     if (finField) {
       const conContrato = tipoSel.value === 'contrato';
@@ -2430,14 +2437,28 @@
       if (expired) { cur.expired = true; cur.vence = vence; }
     }
     // Frescura de la carta de trabajo: debe confirmar empleo ACTUAL → reciente.
+    // Un CONTRATO de trabajo con fecha de fin vale como carta mientras esté
+    // vigente, aunque se haya firmado hace meses (Leonard, 22-dic-2026: el
+    // empleado temporal sube su contrato de 6 meses o 1 año). El OCR lo marca
+    // es_contrato y lee el fin en fecha_fin_empleo. El API hace lo mismo
+    // (ocr-normalize + document_freshness).
     if (baseDocName(inputName) === 'doc_carta_trabajo') {
-      const issued = data && (data.fecha_emision_karta || data.fecha_emision ||
-        data.fecha_carta || data.issue_date || data.fecha);
-      const ageDays = daysSinceDate(issued);
-      if (ageDays !== null && ageDays > MAX_WORK_LETTER_AGE_DAYS) {
-        cur.stale = true; cur.issueDate = String(issued); cur.ageDays = ageDays;
-      } else {
+      const finContrato = data && data.es_contrato === true &&
+        /^\d{4}-\d{2}-\d{2}/.test(String(data.fecha_fin_empleo || ''))
+        ? String(data.fecha_fin_empleo).slice(0, 10) : null;
+      cur.contractEnded = false;
+      if (finContrato) {
         cur.stale = false;
+        if (finContrato < hoyEnCuracao()) { cur.contractEnded = true; cur.contractEnd = finContrato; }
+      } else {
+        const issued = data && (data.fecha_emision_karta || data.fecha_emision ||
+          data.fecha_carta || data.issue_date || data.fecha);
+        const ageDays = daysSinceDate(issued);
+        if (ageDays !== null && ageDays > MAX_WORK_LETTER_AGE_DAYS) {
+          cur.stale = true; cur.issueDate = String(issued); cur.ageDays = ageDays;
+        } else {
+          cur.stale = false;
+        }
       }
     }
     docCheck[inputName] = cur;

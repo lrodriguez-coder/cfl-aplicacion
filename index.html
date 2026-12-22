@@ -236,6 +236,9 @@
           <input type="file" name="doc_carta_trabajo" accept="image/*,application/pdf" required>
           <div class="upload-preview" data-preview-for="doc_carta_trabajo"></div>
         </label>
+        <!-- Contrato temporal: el contrato vigente vale como carta (Leonard,
+             22-dic-2026). Visible sólo con tipo de empleo = contrato. -->
+        <p class="field-hint" id="cartaContratoHint" hidden data-i18n="step2.carta_contrato_hint">Si bo tin kontrato temporal, bo por karga bo kontrato di trabou vigente na lugá di e karta.</p>
       </div>
 
       <div class="upload-block">
